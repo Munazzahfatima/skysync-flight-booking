@@ -219,6 +219,4 @@ This project was developed as an academic submission. All rights reserved.
 
 ---
 
-<div align="center">
-  Built with ❤️ using PHP & MySQL
-</div>
+
