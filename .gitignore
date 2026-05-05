@@ -1,0 +1,13 @@
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PHP environment / secrets
+backend/config.php
+
+# Logs
+*.log

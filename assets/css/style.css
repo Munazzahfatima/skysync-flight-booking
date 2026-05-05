@@ -1,0 +1,372 @@
+/* =========================
+   RESET + GLOBAL
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background: #0a0e1a;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+    width: 100%;
+    padding: 18px 60px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-btn {
+    background: rgba(255,255,255,0.15);
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.admin-btn:hover {
+    background: #1e90ff;
+}
+
+.logo a {
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+/* =========================
+   BOOKING LAYOUT
+========================= */
+.booking-container {
+    display: flex;
+    gap: 30px;
+    padding: 40px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+/* LEFT PANEL */
+.left-panel {
+    width: 360px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* RIGHT PANEL */
+.right-panel {
+    flex: 1;
+    min-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* =========================
+   CARD
+========================= */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   ✈️ RETURN FLIGHT BOX (NEW)
+========================= */
+#returnFlightsBox {
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 18px;
+    padding: 20px;
+    background: rgba(0,0,0,0.2);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+#returnFlightsList {
+    margin-top: 10px;
+}
+
+/* Individual flight cards */
+.return-option {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+/* Hover effect */
+.return-option:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-2px);
+}
+
+/* Selected state */
+.return-option.selected {
+    background: linear-gradient(135deg, #1e90ff, #0066cc);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 15px rgba(30,144,255,0.4);
+}
+
+/* =========================
+   HEADINGS
+========================= */
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.flight-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: white;
+}
+
+.flight-route {
+    font-size: 14px;
+    color: #ddd;
+    margin-top: 4px;
+}
+
+/* =========================
+   OPTIONS
+========================= */
+.flight-options {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.flight-options label {
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* =========================
+   FORM
+========================= */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-grid input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    color: white;
+}
+
+/* =========================
+   SEATS
+========================= */
+.seat-container {
+    border: 1px dashed rgba(255,255,255,0.3);
+    border-radius: 16px;
+    padding: 15px;
+    background: rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.seat-map {
+    display: grid;
+    grid-template-columns: repeat(3, 38px) 18px repeat(3, 38px);
+    gap: 6px;
+}
+
+.aisle {
+    width: 18px;
+}
+
+.seat {
+    width: 38px;
+    height: 38px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 12px;
+    font-weight: bold;
+    cursor:pointer;
+    transition: 0.2s;
+    color: white;
+}
+
+.seat:hover {
+    background: #1e90ff;
+    color: white;
+}
+
+.seat.selected {
+    background: #1e90ff;
+    color: white;
+}
+
+.seat.booked {
+    background: #999;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#seatMap2Wrap {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px dashed rgba(255,255,255,0.3);
+}
+
+/* =========================
+   BAGGAGE
+========================= */
+.baggage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.baggage-box {
+    background: rgba(255,255,255,0.05);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.baggage-box label {
+    font-size: 13px;
+    color: #ddd;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.baggage-box select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.baggage-box select option {
+    color: black;
+}
+
+/* =========================
+   PRICE
+========================= */
+.price-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.total-row {
+    border-top: 1px dashed rgba(255,255,255,0.3);
+    margin-top: 15px;
+    padding-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.total-row span:last-child {
+    color: #1e90ff;
+    font-size: 24px;
+}
+
+/* BUTTON */
+.checkout-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#1e90ff,#0066cc);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.checkout-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================
+   UTIL
+========================= */
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+
+    .booking-container {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .left-panel {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .baggage-grid {
+        grid-template-columns: 1fr;
+    }
+}

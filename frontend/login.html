@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login - SkySync</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.75)), url('../assets/images/plane.jpg') center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.auth-box {
+    width: 380px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 35px 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    color: white;
+}
+
+.switch{
+    display:flex;
+    justify-content:center;
+    margin-bottom:25px;
+    gap:20px;
+}
+
+.switch button {
+    border: none;
+    background: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    color: rgba(255,255,255,0.6);
+    padding-bottom: 5px;
+    transition: 0.3s;
+}
+
+.switch button:hover {
+    color: rgba(255,255,255,0.9);
+}
+
+.switch button.active {
+    color: white;
+    border-bottom: 3px solid white;
+}
+
+.auth-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: white;
+    font-weight: 600;
+}
+
+.auth-box input {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0 2px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 15px;
+    transition: 0.3s;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.auth-box input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.auth-box input:focus {
+    border-color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.2);
+}
+
+.auth-box button.submit-btn{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg, #1e90ff, #0d6efd);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top: 10px;
+}
+
+.hidden{
+    display:none;
+}
+
+.back-btn {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+.field-wrap { position: relative; }
+</style>
+
+</head>
+
+<body>
+
+<a href="index.php" class="back-btn">⬅ Back to Home</a>
+
+<div class="auth-box">
+
+    <div class="switch">
+        <button id="loginBtn" class="active" onclick="showLogin()">Login</button>
+        <button id="signupBtn" onclick="showSignup()">Sign Up</button>
+    </div>
+
+    <!-- LOGIN -->
+    <form id="loginForm">
+        <h2>Welcome Back</h2>
+        <div class="field-wrap">
+            <input type="email" id="loginEmail" placeholder="Email  e.g. name@gmail.com" required>
+            <span class="field-msg"></span>
+        </div>
+        <input type="password" id="loginPassword" placeholder="Enter Password" required>
+        <button type="submit" class="submit-btn">Login</button>
+    </form>
+
+    <!-- SIGNUP -->
+    <form id="signupForm" class="hidden">
+        <h2>Create Account</h2>
+        <input type="text" id="signupName" placeholder="Full Name" required>
+        <div class="field-wrap">
+            <input type="email" id="signupEmail" placeholder="Email  e.g. name@gmail.com" required>
+            <span class="field-msg"></span>
+        </div>
+        <input type="password" id="signupPassword" placeholder="Create Password" required>
+        <button type="submit" class="submit-btn">Sign Up</button>
+    </form>
+
+</div>
+
+<script>
+
+// ================= TOGGLE =================
+function showLogin(){
+    loginForm.classList.remove("hidden");
+    signupForm.classList.add("hidden");
+    loginBtn.classList.add("active");
+    signupBtn.classList.remove("active");
+}
+
+function showSignup(){
+    signupForm.classList.remove("hidden");
+    loginForm.classList.add("hidden");
+    signupBtn.classList.add("active");
+    loginBtn.classList.remove("active");
+}
+
+
+// ================= LOGIN =================
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const emailEl = document.getElementById("loginEmail");
+    if (!validateEmail(emailEl.value)) {
+        setFieldError(emailEl, '⚠ Enter a valid email  e.g. name@gmail.com');
+        return;
+    } else { setFieldOk(emailEl); }
+
+    const email = emailEl.value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    fetch("../backend/login.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ email, password })
+    })
+    .then(res => res.text())
+    .then(res => {
+
+        if(res.trim() === "success"){
+
+            const params = new URLSearchParams(window.location.search);
+            const redirect = params.get("redirect");
+
+            // ======================
+            // ✅ FROM CHECKOUT FLOW
+            // ======================
+            if(redirect === "checkout"){
+
+                const bookingData = {
+                    schedule_id: params.get("schedule_id"),
+                    return_schedule_id: params.get("return_schedule_id"),
+                    flight_date: params.get("flight_date"),
+                    name: params.get("name"),
+                    email: params.get("email"),
+                    phone: params.get("phone"),
+                    cnic: params.get("cnic"),
+                    seat_outbound: params.get("seat_outbound"),
+                    seat_return: params.get("seat_return"),
+                    baggage: params.get("baggage")
+                };
+
+                fetch("../backend/booking.php", {
+                    method:"POST",
+                    headers:{"Content-Type":"application/json"},
+                    body: JSON.stringify(bookingData)
+                })
+                .then(res => res.text())
+                .then(ref => {
+
+                    if(!ref || ref.includes("Error")){
+                        alert("Booking failed after login");
+                        window.location.href = "user_dashboard.php";
+                        return;
+                    }
+
+                    // ✅ GO TO DASHBOARD
+                    window.location.href = "user_dashboard.php";
+                })
+                .catch(() => {
+                    alert("Booking error after login");
+                });
+
+                return; // 🚨 IMPORTANT
+            }
+
+            if(redirect === "booking_page" || redirect === "booking.php"){
+                const params = new URLSearchParams(window.location.search);
+                params.delete("redirect");
+                window.location.href = "booking.php?" + params.toString();
+                return;
+            }
+            
+            if(redirect && redirect.endsWith(".php")){
+                const params = new URLSearchParams(window.location.search);
+                params.delete("redirect");
+                let returnUrl = redirect;
+                if(params.toString().length > 0) {
+                    returnUrl += "?" + params.toString();
+                }
+                window.location.href = returnUrl;
+                return;
+            }
+
+            // ======================
+            // NORMAL LOGIN
+            // ======================
+            window.location.href = "user_dashboard.php";
+
+        } else {
+            alert(res);
+        }
+
+    })
+    .catch(() => {
+        alert("Login failed");
+    });
+});
+
+
+// ================= SIGNUP =================
+document.getElementById("signupForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const emailEl = document.getElementById("signupEmail");
+    if (!validateEmail(emailEl.value)) {
+        setFieldError(emailEl, '⚠ Enter a valid email  e.g. name@gmail.com');
+        return;
+    } else { setFieldOk(emailEl); }
+
+    const name = document.getElementById("signupName").value;
+    const email = emailEl.value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    fetch("../backend/signup.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ name, email, password })
+    })
+    .then(res => res.text())
+    .then(res => {
+
+        if(res.includes("success")){
+            alert("Signup successful. Please login.");
+            showLogin();
+        } else {
+            alert(res);
+        }
+
+    });
+});
+
+</script>
+
+<script src="../assets/js/validation.js"></script>
+</body>
+</html>
